@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>Arremate Fácil Outlet | Ofertas e oportunidades</title>
+<style>
+:root{--bg:#0e0b14;--panel:#171320;--panel2:#211a2d;--purple:#8b5cf6;--purple2:#b69aff;--white:#f8f7fb;--muted:#b8b2c4;--line:#352b46;--green:#25d366}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#100d18ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#b69aff,#6d28d9);display:grid;place-items:center;color:#160d25;font-weight:1000;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}.navlinks{display:flex;align-items:center;gap:20px;color:#ddd5eb;font-size:14px}.cartbtn,.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--purple);color:white;font-weight:800;cursor:pointer}.cartbtn span{background:#fff;color:#26163d;border-radius:50px;padding:2px 7px;margin-left:5px}
+.hero{padding:64px 0 48px;background:radial-gradient(ellipse at 85% 10%,#4c267e66,transparent 42%),linear-gradient(135deg,#171021,#0e0b14 65%)}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:center}.eyebrow{color:var(--purple2);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-2px;margin:12px 0 18px}.hero h1 em{font-style:normal;color:var(--purple2)}.hero p{max-width:620px;color:#c8c1d2;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn.secondary{background:transparent;border:1px solid #78649b}.hero-card{border:1px solid #5d477b;background:linear-gradient(145deg,#2a1d3c,#171320);padding:25px;border-radius:24px;box-shadow:0 25px 70px #0006}.hero-card .big{font-size:54px}.hero-card h3{margin:5px 0}.hero-card p{font-size:14px;margin:0;color:#c9bfd8}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.trust div{background:#ffffff0a;border:1px solid #ffffff12;padding:13px;border-radius:12px;font-size:13px;color:#ddd5eb}
+section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section-head h2{font-size:29px;margin:3px 0}.muted{color:var(--muted)}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}.chip{border:1px solid var(--line);background:var(--panel);color:#e9e2f2;border-radius:30px;padding:9px 14px;cursor:pointer}.chip.active{background:var(--purple);border-color:var(--purple);color:white}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.tools input,.tools select,.field input,.field select,.field textarea{background:#100d18;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;width:100%;font:inherit}.tools input{flex:1;min-width:190px}.tools select{width:auto;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}.photo{height:190px;background:linear-gradient(135deg,#292036,#171320);display:grid;place-items:center;color:#9e8ab9;font-size:52px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.pbody{padding:16px;display:flex;flex-direction:column;flex:1}.tag{font-size:11px;color:#d8c7ff;background:#382653;border-radius:30px;padding:5px 9px;display:inline-block;width:max-content}.product h3{margin:10px 0 4px;font-size:18px}.desc{color:var(--muted);font-size:13px;min-height:39px}.price{font-size:23px;font-weight:900;margin:12px 0}.pfoot{display:flex;gap:8px;margin-top:auto}.pfoot button{flex:1}.outline{background:transparent;border:1px solid #6b5688;color:#eee}.empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed #514263;border-radius:17px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:16px}.info b{display:block;margin:7px 0}.info p{color:var(--muted);font-size:14px;margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.footrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{background:#1a1523;border:1px solid #514263;border-radius:18px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px}.dialog-head{display:flex;justify-content:space-between;align-items:center}.close{background:transparent;border:0;color:white;font-size:25px;cursor:pointer}.field{margin:12px 0}.field label{display:block;font-size:13px;color:#d7cce5;margin-bottom:6px}.field textarea{min-height:85px;resize:vertical}.field input[type=file]{padding:9px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cartline small{color:var(--muted)}.notice{font-size:12px;color:#bcb2c9;margin-top:12px}.wa{background:var(--green);color:#082b16}.adminlink{background:none;border:0;color:#8d7ba5;text-decoration:underline;cursor:pointer;font-size:12px}
+@media(max-width:760px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding:45px 0 32px}.hero-card{display:none}.grid{grid-template-columns:repeat(2,1fr)}.photo{height:145px}.info-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.photo{height:190px}.formgrid{grid-template-columns:1fr}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">AF</span><span>ARREMATE FÁCIL<small>OUTLET</small></span></a>
+<nav class="navlinks"><a href="#produtos">Produtos</a><a href="#como-funciona">Como comprar</a><a href="#contato">Contato</a></nav>
+<button class="cartbtn" onclick="openCart()">Carrinho <span id="cartCount">0</span></button>
+</div></header>
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">Ofertas • oportunidades • economia</div><h1>Achados que fazem<br><em>seu dinheiro render.</em></h1>
+<p>Carros, TVs, eletrônicos e muito mais. Confira cada anúncio, veja as condições do produto e negocie sua compra com praticidade.</p>
+<div class="hero-actions"><a class="btn" href="#produtos">Ver produtos</a><a class="btn secondary" href="https://wa.me/5531997305362" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+<div class="trust"><div>✓ Descrição transparente</div><div>✓ Frete a combinar</div><div>✓ Atendimento direto</div></div></div>
+<div class="hero-card"><div class="big">✦</div><div class="eyebrow">Arremate Fácil Outlet</div><h3>Uma nova chance para bons produtos.</h3><p>Produtos de oportunidades, usados, de leilão ou com avarias informadas no anúncio.</p></div>
+</div></div>
+<section id="produtos"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Catálogo</div><h2>Encontre sua oportunidade</h2><div class="muted">Consulte disponibilidade e condições antes de fechar negócio.</div></div><button class="btn secondary" onclick="openAdmin()">＋ Cadastrar produto</button></div>
+<div class="filters" id="filters"></div>
+<div class="tools"><input id="search" placeholder="Buscar produto..." oninput="renderProducts()"><select id="sort" onchange="renderProducts()"><option value="recent">Mais recentes</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
+<div class="grid" id="productGrid"></div>
+</div></section>
+<section id="como-funciona"><div class="wrap"><div class="eyebrow">Compra simples e clara</div><h2>Como comprar</h2><div class="info-grid">
+<div class="info"><div>💬</div><b>1. Escolha e consulte</b><p>Veja fotos, descrição, estado de conservação e disponibilidade. Tire suas dúvidas pelo WhatsApp.</p></div>
+<div class="info"><div>💳</div><b>2. Combine o pagamento</b><p>Aceitamos Pix, dinheiro ou cartão. No cartão, eventuais juros e valores são informados antes da confirmação.</p></div>
+<div class="info"><div>🚚</div><b>3. Combine a entrega</b><p>O frete é combinado com o comprador conforme o produto, endereço e forma de envio ou retirada.</p></div>
+</div><p class="notice">Atenção: produtos usados, de leilão ou com avarias terão suas condições descritas individualmente. Fotos e informações devem corresponder ao item anunciado. Produtos de leilão ou importados só serão anunciados com origem e documentação regular.</p></div></section>
+<section id="contato"><div class="wrap"><div class="info"><div class="eyebrow">Atendimento</div><h2>Vamos fechar negócio?</h2><p class="muted">Fale diretamente com a Arremate Fácil Outlet para consultar produtos, pagamentos e frete.</p><a class="btn wa" href="https://wa.me/5531997305362?text=Olá!%20Vim%20pelo%20site%20Arremate%20Fácil%20Outlet." target="_blank" rel="noopener">Chamar no WhatsApp: (31) 99730-5362</a></div></div></section>
+</main>
+<footer><div class="wrap footrow"><span>© <span id="year"></span> Arremate Fácil Outlet. Todos os direitos reservados.</span><span>Preços, disponibilidade e condições sujeitos à confirmação.</span><button class="adminlink" onclick="openAdmin()">Área de cadastro (protótipo)</button></div></footer>
+
+<div class="modal" id="adminModal"><div class="dialog"><div class="dialog-head"><h2>Cadastrar produto</h2><button class="close" onclick="closeModal('adminModal')">×</button></div>
+<p class="muted">Este protótipo salva os produtos somente neste navegador/dispositivo.</p>
+<form id="productForm">
+<div class="field"><label>Nome do produto</label><input name="name" required placeholder="Ex.: Smart TV 50 polegadas"></div>
+<div class="formgrid"><div class="field"><label>Categoria</label><select name="category"><option>Carros</option><option>TVs</option><option>Eletrônicos</option><option>Eletrodomésticos</option><option>Casa e utilidades</option><option>Outros</option></select></div><div class="field"><label>Condição</label><select name="condition"><option>Novo</option><option>Usado</option><option>Com avaria informada</option><option>Produto de leilão</option></select></div></div>
+<div class="formgrid"><div class="field"><label>Preço (R$)</label><input name="price" type="number" min="0.01" step="0.01" required placeholder="Ex.: 799,90"></div><div class="field"><label>Foto (URL opcional)</label><input name="image" type="url" placeholder="https://..."></div></div>
+<div class="field"><label>Descrição e avarias (se houver)</label><textarea name="description" required placeholder="Informe funcionamento, estado, detalhes, acessórios e avarias."></textarea></div>
+<button class="btn" type="submit">Publicar neste dispositivo</button></form>
+</div></div>
+<div class="modal" id="cartModal"><div class="dialog"><div class="dialog-head"><h2>Seu carrinho</h2><button class="close" onclick="closeModal('cartModal')">×</button></div><div id="cartItems"></div><div class="field"><label>Seu nome (opcional)</label><input id="buyerName" placeholder="Como podemos chamar você?"></div><div class="field"><label>Observações (opcional)</label><textarea id="buyerNote" placeholder="Cidade/CEP para consultar frete, forma de pagamento ou dúvidas..."></textarea></div><button class="btn wa" style="width:100%" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button><p class="notice">O pedido será enviado para confirmação de estoque, frete e condições de pagamento. O site não processa pagamentos.</p></div></div>
+<script>
+const WA='5531997305362';
+const categories=['Todos','Carros','TVs','Eletrônicos','Eletrodomésticos','Casa e utilidades','Outros'];
+let active='Todos',cart=[];
+let products=JSON.parse(localStorage.getItem('afe_products')||'[]');
+const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+document.getElementById('year').textContent=new Date().getFullYear();
+function renderFilters(){document.getElementById('filters').innerHTML=categories.map(c=>`<button class="chip ${active===c?'active':''}" onclick="active='${c}';renderFilters();renderProducts()">${c}</button>`).join('')}
+function renderProducts(){
+ let q=document.getElementById('search').value.toLowerCase(),sort=document.getElementById('sort').value;
+ let list=products.filter(p=>(active==='Todos'||p.category===active)&&(p.name+' '+p.description+' '+p.condition).toLowerCase().includes(q));
+ if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
+ document.getElementById('productGrid').innerHTML=list.length?list.map((p,i)=>`<article class="product"><div class="photo">${p.image?`<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name)}">`:'✦'}</div><div class="pbody"><span class="tag">${escapeHtml(p.condition)} • ${escapeHtml(p.category)}</span><h3>${escapeHtml(p.name)}</h3><div class="desc">${escapeHtml(p.description)}</div><div class="price">${money(p.price)}</div><div class="pfoot"><button class="btn" onclick="addCart(${products.indexOf(p)})">Adicionar</button><button class="btn outline" onclick="askProduct(${products.indexOf(p)})">Consultar</button></div></div></article>`).join(''):`<div class="empty"><div style="font-size:36px">✦</div><b>Seu catálogo está esperando os primeiros produtos.</b><p>Use “Cadastrar produto” para adicionar seu primeiro anúncio.</p></div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function openCart(){renderCart();document.getElementById('cartModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function addCart(i){cart.push(products[i]);document.getElementById('cartCount').textContent=cart.length}
+function askProduct(i){let p=products[i];let msg=`Olá! Tenho interesse em: ${p.name} — ${money(p.price)}. Condição: ${p.condition}. Poderia confirmar disponibilidade, detalhes e frete?`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
+function renderCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`<div class="cartline"><div><b>${escapeHtml(p.name)}</b><br><small>${escapeHtml(p.condition)} • ${escapeHtml(p.category)}</small></div><div>${money(p.price)} <button class="adminlink" onclick="cart.splice(${i},1);renderCart();document.getElementById('cartCount').textContent=cart.length">Remover</button></div></div>`).join('')+`<h3>Total dos produtos: ${money(cart.reduce((s,p)=>s+Number(p.price),0))}</h3>`:'<p class="muted">Seu carrinho está vazio.</p>'}
+function sendOrder(){if(!cart.length){alert('Adicione ao menos um produto.');return}let lines=cart.map(p=>`• ${p.name} — ${money(p.price)} (${p.condition})`);let msg=`Olá! Quero consultar este pedido na Arremate Fácil Outlet:\n${lines.join('\n')}\nTotal dos produtos: ${money(cart.reduce((s,p)=>s+Number(p.price),0))}\nNome: ${document.getElementById('buyerName').value||'Não informado'}\nObservações: ${document.getElementById('buyerNote').value||'A combinar'}\nPor favor, confirme disponibilidade, frete e condições de pagamento.`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);let p={name:f.get('name').trim(),category:f.get('category'),condition:f.get('condition'),price:Number(f.get('price')),image:f.get('image').trim(),description:f.get('description').trim()};products.unshift(p);localStorage.setItem('afe_products',JSON.stringify(products));e.target.reset();closeModal('adminModal');renderProducts();alert('Produto cadastrado neste navegador. Para aparecer para todos os clientes, será necessário publicar com um sistema de administração online.');});
+renderFilters();renderProducts();
+</script>
+</body></html>
