@@ -66,8 +66,19 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 const WA='5531997305362';
 const categories=['Todos','Carros','TVs','Eletrônicos','Eletrodomésticos','Casa e utilidades','Outros'];
 let active='Todos',cart=[];
-let products=JSON.parse(localStorage.getItem('afe_products')||'[]');
-const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let products=[];
+async function loadProducts(){
+ try{
+  const response=await fetch('https://arremate-facil-admin.kaiohotmail976.workers.dev/api/products');
+  const data=await response.json();
+  products=(data.products||[])
+   .filter(p=>p.status==='active')
+   .map(p=>({...p,image:p.image_url||''}));
+  renderProducts();
+ }catch(error){
+  console.error('Erro ao carregar produtos:',error);
+ }
+}const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 document.getElementById('year').textContent=new Date().getFullYear();
 function renderFilters(){document.getElementById('filters').innerHTML=categories.map(c=>`<button class="chip ${active===c?'active':''}" onclick="active='${c}';renderFilters();renderProducts()">${c}</button>`).join('')}
 function renderProducts(){
@@ -86,6 +97,6 @@ function askProduct(i){let p=products[i];let msg=`Olá! Tenho interesse em: ${p.
 function renderCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`<div class="cartline"><div><b>${escapeHtml(p.name)}</b><br><small>${escapeHtml(p.condition)} • ${escapeHtml(p.category)}</small></div><div>${money(p.price)} <button class="adminlink" onclick="cart.splice(${i},1);renderCart();document.getElementById('cartCount').textContent=cart.length">Remover</button></div></div>`).join('')+`<h3>Total dos produtos: ${money(cart.reduce((s,p)=>s+Number(p.price),0))}</h3>`:'<p class="muted">Seu carrinho está vazio.</p>'}
 function sendOrder(){if(!cart.length){alert('Adicione ao menos um produto.');return}let lines=cart.map(p=>`• ${p.name} — ${money(p.price)} (${p.condition})`);let msg=`Olá! Quero consultar este pedido na Arremate Fácil Outlet:\n${lines.join('\n')}\nTotal dos produtos: ${money(cart.reduce((s,p)=>s+Number(p.price),0))}\nNome: ${document.getElementById('buyerName').value||'Não informado'}\nObservações: ${document.getElementById('buyerNote').value||'A combinar'}\nPor favor, confirme disponibilidade, frete e condições de pagamento.`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
 document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);let p={name:f.get('name').trim(),category:f.get('category'),condition:f.get('condition'),price:Number(f.get('price')),image:f.get('image').trim(),description:f.get('description').trim()};products.unshift(p);localStorage.setItem('afe_products',JSON.stringify(products));e.target.reset();closeModal('adminModal');renderProducts();alert('Produto cadastrado neste navegador. Para aparecer para todos os clientes, será necessário publicar com um sistema de administração online.');});
-renderFilters();renderProducts();
+renderFilters();loadProducts();
 </script>
 </body></html>
