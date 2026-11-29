@@ -73,7 +73,9 @@ async function loadProducts(){
   const data=await response.json();
   products=(data.products||[])
    .filter(p=>p.status==='active')
-   .map(p=>({...p,image:p.image_url||''}));
+
+.map(p=>({...p,images:(Array.isArray(p.images)?p.images:Array.isArray(p.image_urls)?p.image_urls:p.image_url?[p.image_url]:p.image?[p.image]:[]).filter(Boolean).slice(0,5),image:p.image_url||p.image||''}));
+
   renderProducts();
  }catch(error){
   console.error('Erro ao carregar produtos:',error);
